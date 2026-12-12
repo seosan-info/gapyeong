@@ -871,7 +871,7 @@ def build_guide_home(site: Site, tabs: list):
     path = "guide/"
     title = f"{site.label} 생활정보 총정리 — 야간병원·약국, 마트 휴무일, 놀이터·키즈카페, 아이랑 갈만한곳 | {site.label}"
     desc = (
-        f"{site.label} 시내버스 시간표·야간병원·소아과·아이랑 갈만한곳·축제·동네 할인까지 한 페이지에. 병의원·약국 {fmt(site.tabs['hospital'])}곳, "
+        f"{site.label} 시내버스 시간표·야간병원·아이랑 갈만한곳·축제·동네 할인까지 한 페이지에. 병의원·약국 {fmt(site.tabs['hospital'])}곳, "
         f"마트·편의 {fmt(site.tabs['mart'])}곳, 운동·체육 {fmt(site.tabs['sports'])}곳, 놀이터·키즈 {fmt(site.tabs['kids'])}곳, "
         f"아이 나들이 {fmt(site.tabs['trip'])}곳, 축제·공연 {fmt(site.tabs['event'])}건, 할인 브랜드 {fmt(site.tabs['deal'])}곳을 이름·주소·전화와 함께 정리했습니다."
     )
@@ -1008,9 +1008,9 @@ def build_places_page(site: Site, tabs: list, key: str):
     path = f"guide/{key}/"
     if key == "hospital":
         items = site.clinic + site.pharm
-        title = f"{site.label} 야간병원·휴일 문 여는 병원·소아과·약국 ({fmt(len(items))}곳) | {site.label} 생활정보"
+        title = f"{site.label} 야간병원·휴일 문 여는 병원·약국 ({fmt(len(items))}곳) | {site.label} 생활정보"
         desc = (
-            f"{site.label} 야간·휴일 문 여는 병원과 소아과·약국 총 {fmt(len(items))}곳(병원·의원 {fmt(len(site.clinic))}곳, 약국 {fmt(len(site.pharm))}곳)의 이름·주소·전화·진료시간을 정리했습니다. "
+            f"{site.label} 야간·휴일 문 여는 병원과 약국 총 {fmt(len(items))}곳(병원·의원 {fmt(len(site.clinic))}곳, 약국 {fmt(len(site.pharm))}곳)의 이름·주소·전화·진료시간을 정리했습니다. "
             f"내과·소아청소년과·정형외과·이비인후과 등 진료과별로 찾을 수 있습니다."
         )
         h1 = f"{site.label} 병의원·약국 전체 목록 ({fmt(len(items))}곳)"
