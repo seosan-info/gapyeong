@@ -1888,8 +1888,9 @@ def update_sitemap(repo: Path, base: str, paths, lastmod: str, dry=False):
     for u, lm in others:
         lines.append("  <url>\n")
         lines.append(f"    <loc>{u}</loc>\n")
-        if lm:
-            lines.append(f"    <lastmod>{lm.group(1)}</lastmod>\n")
+        lm_val = lastmod if (lastmod and u.rstrip("/") == base.rstrip("/")) else (lm.group(1) if lm else "")
+        if lm_val:
+            lines.append(f"    <lastmod>{lm_val}</lastmod>\n")
         lines.append("  </url>\n")
     for p in paths:
         lines.append("  <url>\n")

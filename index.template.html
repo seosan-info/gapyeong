@@ -3288,7 +3288,10 @@ function cityRouteList(){
 function cityRouteCard(r){
   const via = r.dest || r.via || '';
   const fl = (r.first || r.last)
-    ? `<div class="badges"><span class="badge">첫차 ${r.first || '—'}</span><span class="badge">막차 ${r.last || '—'}</span></div>`
+    ? `<div class="badges"><span class="badge">첫차 ${r.first || '시간표 미제공'}</span><span class="badge">막차 ${r.last || '시간표 미제공'}</span></div>`
+    : '<div class="badges"><span class="badge">첫차·막차 시간표 미제공</span></div>';
+  const flNote = (!r.first || !r.last)
+    ? '<p class="desc" style="color:var(--ink3);font-size:12.5px">시간표 미제공(운수사/경기버스정보 확인) — 공식 데이터에 출발 시각이 없습니다.</p>'
     : '';
   return `<article class="card" data-cat="busroute" data-g="city" style="--c:#2f6b8f;--tint:#e8f1f6">
     <div class="card-top">
@@ -3298,6 +3301,7 @@ function cityRouteCard(r){
     </div>
     ${fl}
     ${via ? `<p class="desc">${via} 방면</p>` : ''}
+    ${flNote}
     ${r.note ? `<p class="desc" style="color:var(--ink3);font-size:12.5px">${r.note}</p>` : ''}
     <div class="acts"><button class="btn solid" type="button" data-route="${r.no}">${svg('pin')}노선도</button>${liveBtn(r.no, 'btn')}</div>
   </article>`;
